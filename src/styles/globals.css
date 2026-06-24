@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/*
+ * Global styles only. Component-level styling happens via Tailwind
+ * utility classes in JSX, not here. This file should stay small —
+ * see Folder Structure Guide, Section 2.2 (src/assets/ & src/styles/).
+ */
+
+@theme {
+  /* Design tokens placeholder — populate from the future Design System
+     document referenced in the UI Plan's "Open Items" section. */
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  @apply antialiased;
+}
