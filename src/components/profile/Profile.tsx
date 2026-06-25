@@ -1,47 +1,28 @@
 import { useEffect, useState } from "react";
-import { useAuthStore } from "@/store/authStore";
+import { apiClient } from "@/lib/axios";
 
 export function Profile() {
-  console.log("Profile component is rendering!");
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const token = useAuthStore((s) => s.accessToken);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    console.log("Token in store:", token);
-    
-    if (!token) {
-      console.log("No token found, skipping fetch.");
-      setLoading(false);
-      return;
-    }
-
-    console.log("Attempting to fetch profile...");
-    fetch("/api/v1/profile/me", {
-      headers: {
-        "Authorization": `Bearer ${token}`
-      }
-    })
+    apiClient.get("/profile/me")
       .then((res) => {
-        console.log("Response status:", res.status);
-        return res.json();
-      })
-      .then((data) => {
-        console.log("Data received:", data);
-        if (data.success) {
-          setProfile(data.data);
+        if (res.data.success) {
+          setProfile(res.data.data);
         }
         setLoading(false);
       })
       .catch((err) => {
-        console.error("Fetch error:", err);
+        console.error("Profile fetch error:", err);
+        setError(true);
         setLoading(false);
       });
-  }, [token]);
+  }, []);
 
   if (loading) return <div>Loading your profile...</div>;
-  if (!token) return <div>You are not logged in.</div>;
-  if (!profile) return <div>Could not load profile data.</div>;
+  if (error || !profile) return <div>Could not load profile data.</div>;
 
   return (
     <div style={{ padding: "20px", border: "1px solid #ccc" }}>
