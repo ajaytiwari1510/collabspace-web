@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "@/pages/auth/LoginPage";
 import RegisterPage from "@/pages/auth/RegisterPage";
 import { useAuthStore } from "@/store/authStore";
+// 1. Updated to use the @/ alias
+import { Profile } from "@/components/profile/Profile";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -24,9 +26,13 @@ function HomePage() {
         <p className="mb-4 text-sm text-slate-500">
           You are logged in as <span className="font-medium">{user?.email}</span>
         </p>
+        
+        {/* 2. Added Profile component here to test */}
+        <Profile />
+
         <button
           onClick={clearAuth}
-          className="w-full rounded-lg bg-red-500 py-2.5 text-sm font-semibold text-white hover:bg-red-600"
+          className="mt-4 w-full rounded-lg bg-red-500 py-2.5 text-sm font-semibold text-white hover:bg-red-600"
         >
           Logout
         </button>

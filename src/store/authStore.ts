@@ -35,9 +35,8 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: "collabspace-auth",
-      // Only persist user info, NOT the access token
-      // Access token stays in memory for security
-      partialize: (state) => ({ user: state.user }),
+      // FIXED: Added accessToken so it saves to browser storage
+      partialize: (state) => ({ user: state.user, accessToken: state.accessToken }),
     },
   ),
 );
